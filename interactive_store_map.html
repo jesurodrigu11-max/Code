@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Store Map</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; }
+        .map-container { position: relative; width: 1179px; }
+        img { width: 100%; height: auto; }
+        .clickable { position: absolute; cursor: pointer; border: 2px solid transparent; }
+        .clickable:hover { border: 2px dashed #00f; }
+    </style>
+</head>
+<body>
+    <div class="map-container">
+        <img src="A4EF6863-43BE-48A7-9A4B-34D5681902CA.jpeg" alt="Store Map">
+
+        <div class="clickable" title="Tools" onclick="showNote('Tools')" 
+             style="left: 250px; top: 500px; width: 180px; height: 80px;"></div>
+    
+        <div class="clickable" title="Lumber" onclick="showNote('Lumber')" 
+             style="left: 70px; top: 310px; width: 100px; height: 80px;"></div>
+    
+        <div class="clickable" title="Hardware" onclick="showNote('Hardware')" 
+             style="left: 380px; top: 280px; width: 100px; height: 50px;"></div>
+    
+        <div class="clickable" title="Flooring" onclick="showNote('Flooring')" 
+             style="left: 470px; top: 130px; width: 130px; height: 80px;"></div>
+    
+        <div class="clickable" title="Garden Center" onclick="showNote('Garden Center')" 
+             style="left: 950px; top: 300px; width: 180px; height: 100px;"></div>
+    
+        <div class="clickable" title="Inside Lawn And Garden" onclick="showNote('Inside Lawn And Garden')" 
+             style="left: 620px; top: 320px; width: 200px; height: 120px;"></div>
+    
+        <div class="clickable" title="Millwork" onclick="showNote('Millwork')" 
+             style="left: 90px; top: 100px; width: 100px; height: 80px;"></div>
+    
+        <div class="clickable" title="Rough Plumbing" onclick="showNote('Rough Plumbing')" 
+             style="left: 820px; top: 130px; width: 130px; height: 80px;"></div>
+    
+    </div>
+    <script>
+        function showNote(department) {
+            const existingNote = localStorage.getItem(department) || "";
+            const note = prompt("Enter note for " + department + ":", existingNote);
+            if (note !== null) {
+                localStorage.setItem(department, note);
+                alert("Note saved for " + department + "!");
+            }
+        }
+    </script>
+</body>
+</html>
